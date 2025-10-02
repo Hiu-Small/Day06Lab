@@ -1,0 +1,35 @@
+﻿@model IEnumerable<Day06Lab.Models.Category>
+@{
+    ViewData["Title"] = "Danh sách danh mục";
+}
+
+<a asp-action="Create" class="btn btn-success mb-3">Thêm mới</a>
+
+<style>
+    td{
+        text-align: center;
+    }
+</style>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark text-center">
+        <tr>
+            <th>Id</th>
+            <th>Tên danh mục</th>
+            <th width="170px">Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.Name</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/Category/Edit/@c.Id">Sửa</a>
+                    <a class="btn btn-danger btn-sm" href="/Category/Delete/@c.Id">Xoá</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,19 @@
+﻿@model Day06Lab.Models.Category
+@{
+    ViewData["Title"] = "Xóa danh mục";
+    Category u = Model;
+}
+
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h3 class="card-title">Xóa danh mục</h3>
+    </div>
+    <div class="card-body">
+        <p>Bạn có chắc chắn muốn xóa danh mục: <strong>@u.Name</strong> (ID: @u.Id)?</p>
+        <form asp-controller="Category" asp-action="DeleteConfirmed" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Xóa</button>
+            <a href="/Category/Index" class="btn btn-secondary">Hủy</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+﻿@model Day06Lab.Models.Product
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+    Product u = Model;
+}
+
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h3 class="card-title">Xóa sản phẩm</h3>
+    </div>
+    <div class="card-body">
+        <p>Bạn có chắc chắn muốn xóa sản phẩm: <strong>@u.Name</strong> (ID: @u.Id)?</p>
+        <form asp-controller="Product" asp-action="DeleteConfirmed" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Xóa</button>
+            <a href="/Product/Index" class="btn btn-secondary">Hủy</a>
+        </form>
+    </div>
+</div>

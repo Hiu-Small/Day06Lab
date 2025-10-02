@@ -1,0 +1,52 @@
+﻿@model Day06Lab.Models.Product
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+    var categories = ViewBag.Categories as List<Category>;
+}
+
+<div class="card">
+    <div class="card-header bg-success text-white">
+        <h3 class="card-title">Sửa sản phẩm</h3>
+    </div>
+    <div class="card-body">
+        <form asp-controller="Product" asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            @* <div class="form-group">
+                <label>ID</label>
+                <input asp-for="Id" class="form-control" />
+            </div> *@
+            <div class="form-group">
+                <label>Tên sản phẩm</label>
+                <input asp-for="Name" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label>Giá</label><br />
+                <input asp-for="Price" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label>Giảm giá</label>
+                <input asp-for="SalePrice" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label>Ảnh</label>
+                <input type="file" name="Image" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label>Mô tả</label>
+                <textarea name="Description" class="form-control"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Danh mục</label>
+                <select name="CategoryId" class="form-control">
+                    <option value="">-- Chọn danh mục --</option>
+                    @foreach (var c in categories)
+                    {
+                        <option value="@c.Id">@c.Name</option>
+                    }
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success mt-3">Lưu</button>
+            <a href="/Product/Index" class="btn btn-secondary mt-3">Hủy</a>
+        </form>
+    </div>
+</div>

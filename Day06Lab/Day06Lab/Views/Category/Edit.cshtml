@@ -1,0 +1,21 @@
+﻿@model Day06Lab.Models.Category
+@{
+    ViewData["Title"] = "Sửa danh mục";
+}
+
+<div class="card">
+    <div class="card-header bg-success text-white">
+        <h3 class="card-title">Sửa danh mục</h3>
+    </div>
+    <div class="card-body">
+        <form asp-controller="Category" asp-action="Create" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label>Tên danh mục</label>
+                <input asp-for="Name" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-success mt-3">Lưu</button>
+            <a href="/Category/Index" class="btn btn-secondary mt-3">Hủy</a>
+        </form>
+    </div>
+</div>

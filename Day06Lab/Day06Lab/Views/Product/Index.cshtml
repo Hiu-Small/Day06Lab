@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Day06Lab.Models.Product>
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+
+<a asp-action="Create" class="btn btn-success mb-3">Thêm mới</a>
+
+<style>
+    td {
+        text-align: center;
+    }
+</style>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark text-center">
+        <tr>
+            <th>Id</th>
+            <th>Tên</th>
+            <th>Giá</th>
+            @* <th>Giảm giá</th> *@
+            <th>Ảnh</th>
+            @* <th>Mô tả</th> *@
+            @* <th>Danh mục</th> *@
+            <th width="250">Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Id</td>
+                <td>@p.Name</td>
+                <td>@p.Price</td>
+                @* <td>@p.SalePrice</td> *@
+                <td>
+                    <img src="~/Images/@p.Image" alt="@p.Name" width="80" height="60" />
+                </td>
+                @* <td>@p.Description</td> *@
+                @* <td>@p.Category</td> *@
+                <td>
+                    <a class="btn btn-info btn-sm" href="/Product/Details/@p.Id">Chi tiết</a>
+                    <a class="btn btn-warning btn-sm" href="/Product/Edit/@p.Id">Sửa</a>
+                    <a class="btn btn-danger btn-sm" href="/Product/Delete/@p.Id">Xoá</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

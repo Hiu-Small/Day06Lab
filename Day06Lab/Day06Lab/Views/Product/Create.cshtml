@@ -1,0 +1,63 @@
+﻿@model Day06Lab.Models.Product
+@{
+    ViewData["Title"] = "Thêm sản phẩm";
+    var categories = ViewBag.Categories as List<Category>;
+}
+
+<div class="card">
+    <div class="card-header bg-success text-white">
+        <h3 class="card-title">Thêm sản phẩm</h3>
+    </div>
+    <div class="card-body">
+        <form asp-controller="Product" asp-action="Create" method="post">
+            <input type="hidden" asp-for="Id" />
+            @* <div class="form-group">
+                <label>ID</label>
+                <input asp-for="Id" class="form-control" />
+            </div> *@
+            <div class="form-group">    
+                <label asp-for="Name">Tên sản phẩm</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Giá</label><br />
+                <input asp-for="Price" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Giảm giá</label>
+                <input asp-for="SalePrice" class="form-control" />
+                <span asp-validation-for="SalePrice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Ảnh</label>
+                <input type="file" asp-for="Image" class="form-control"/>
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Mô tả</label>
+                <textarea asp-for="Description" class="form-control"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Danh mục</label>
+                <select asp-for="Category" class="form-control">
+                    <option value="">-- Chọn danh mục --</option>
+                    @foreach (var c in categories)
+                    {
+                        <option value="@c.Name">@c.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="Category" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-success mt-3">Lưu</button>
+            <a href="/Product/Index" class="btn btn-secondary mt-3">Hủy</a>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
